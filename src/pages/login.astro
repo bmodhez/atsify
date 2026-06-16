@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Card from '../components/ui/Card.astro';
+import AuthForm from '../components/app/AuthForm';
+---
+
+<BaseLayout title="Log in" description="Log in to FindMyAts.">
+	<Container class="py-16 sm:py-24">
+		<div class="mx-auto max-w-md">
+			<Card class="p-7">
+				<h1 class="text-xl font-semibold tracking-tight">Log in</h1>
+				<p class="mt-2 text-sm text-zinc-400">Access your reports, versions, and optimized resumes.</p>
+				<AuthForm mode="login" client:load />
+			</Card>
+		</div>
+	</Container>
+</BaseLayout>

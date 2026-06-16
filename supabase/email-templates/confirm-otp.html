@@ -1,0 +1,119 @@
+<!--
+  FindMyAts — Email OTP / Confirmation template
+  ------------------------------------------------------------
+  Where to paste:
+    Supabase Dashboard → Authentication → Email Templates
+    → "Confirm signup"  (and you can reuse for Magic Link)
+  Subject line suggestion:
+    Your FindMyAts verification code
+  ------------------------------------------------------------
+  Uses Supabase variable {{ .Token }} for the 6-digit OTP code.
+  (If you prefer a click link instead, use {{ .ConfirmationURL }}.)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="light dark" />
+	<title>Verify your email</title>
+</head>
+<body style="margin:0; padding:0; background-color:#0a0a0f; font-family:'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased;">
+	<!-- Preheader (hidden preview text) -->
+	<div style="display:none; max-height:0; overflow:hidden; opacity:0; color:transparent;">
+		Your FindMyAts verification code is inside — valid for the next few minutes.
+	</div>
+
+	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#0a0a0f; padding:40px 16px;">
+		<tr>
+			<td align="center">
+
+				<!-- Card -->
+				<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px; background:linear-gradient(180deg,#16161d 0%,#101015 100%); border:1px solid rgba(255,255,255,0.08); border-radius:20px; overflow:hidden;">
+
+					<!-- Top accent bar -->
+					<tr>
+						<td style="height:4px; background:linear-gradient(90deg,#7c3aed,#a78bfa,#c4b5fd);"></td>
+					</tr>
+
+					<!-- Brand -->
+					<tr>
+						<td align="center" style="padding:36px 40px 8px 40px;">
+							<table role="presentation" cellpadding="0" cellspacing="0">
+								<tr>
+									<td style="vertical-align:middle;">
+										<div style="width:38px; height:38px; border-radius:11px; background:linear-gradient(135deg,#c4b5fd,#7c3aed); text-align:center; line-height:38px; font-size:20px; font-weight:800; color:#ffffff;">A</div>
+									</td>
+									<td style="vertical-align:middle; padding-left:10px;">
+										<span style="font-size:19px; font-weight:700; color:#fafafa; letter-spacing:-0.3px;">FindMyAts</span>
+									</td>
+								</tr>
+							</table>
+						</td>
+					</tr>
+
+					<!-- Heading -->
+					<tr>
+						<td align="center" style="padding:18px 40px 0 40px;">
+							<h1 style="margin:0; font-size:22px; font-weight:700; color:#fafafa; letter-spacing:-0.4px;">Verify your email</h1>
+							<p style="margin:12px 0 0 0; font-size:14px; line-height:22px; color:#a1a1aa;">
+								Use the verification code below to finish signing in to FindMyAts. This code expires shortly, so be quick.
+							</p>
+						</td>
+					</tr>
+
+					<!-- OTP code box -->
+					<tr>
+						<td align="center" style="padding:28px 40px 8px 40px;">
+							<div style="background:rgba(124,58,237,0.10); border:1px solid rgba(124,58,237,0.30); border-radius:14px; padding:22px 16px;">
+								<div style="font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#a78bfa; margin-bottom:10px;">Your verification code</div>
+								<div style="font-size:34px; font-weight:800; letter-spacing:7px; color:#ffffff; font-family:'Courier New', monospace;">{{ .Token }}</div>
+							</div>
+						</td>
+					</tr>
+
+					<!-- Expiry note -->
+					<tr>
+						<td align="center" style="padding:14px 40px 0 40px;">
+							<p style="margin:0; font-size:12px; line-height:20px; color:#71717a;">
+								⏱ This code is valid for a limited time. If it expires, just request a new one.
+							</p>
+						</td>
+					</tr>
+
+					<!-- Divider -->
+					<tr>
+						<td style="padding:28px 40px 0 40px;">
+							<div style="height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.10),transparent);"></div>
+						</td>
+					</tr>
+
+					<!-- Security note -->
+					<tr>
+						<td style="padding:18px 40px 0 40px;">
+							<p style="margin:0; font-size:12px; line-height:20px; color:#71717a;">
+								Didn't request this? You can safely ignore this email — your account stays secure and no changes are made.
+							</p>
+						</td>
+					</tr>
+
+					<!-- Footer -->
+					<tr>
+						<td align="center" style="padding:30px 40px 34px 40px;">
+							<p style="margin:0; font-size:12px; color:#52525b;">
+								Beat the ATS. Land the interview.
+							</p>
+							<p style="margin:8px 0 0 0; font-size:11px; color:#3f3f46;">
+								© FindMyAts · This is an automated message, please don't reply.
+							</p>
+						</td>
+					</tr>
+
+				</table>
+				<!-- /Card -->
+
+			</td>
+		</tr>
+	</table>
+</body>
+</html>

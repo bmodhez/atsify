@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import CoverLetterGenerator from '../../components/app/CoverLetterGenerator';
+import DashboardTabs from '../../components/app/DashboardTabs.astro';
+---
+
+<BaseLayout title="Cover Letter Generator" description="Generate a tailored cover letter from your resume and a job description.">
+	<Container class="py-10 sm:py-14">
+		<h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Cover Letter Generator</h1>
+		<p class="mt-2 text-sm text-zinc-400 max-w-2xl">
+			Paste your resume and the job description to get a tailored, ready-to-send cover letter. Uses AI when configured, with a grounded template fallback otherwise.
+		</p>
+		<div class="mt-6">
+			<DashboardTabs />
+		</div>
+		<div class="mt-6">
+			<CoverLetterGenerator client:load />
+		</div>
+	</Container>
+</BaseLayout>

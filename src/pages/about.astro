@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import { SITE } from '../consts';
+---
+
+<BaseLayout
+	title="About Us — ATS Friendly Resume Checker"
+	description="Learn about FindMyAts, the free ATS friendly resume checker that helps job seekers beat applicant tracking systems with instant ATS scores, keyword matching, and AI optimization."
+>
+	<Container class="py-16 sm:py-24">
+		<div class="mx-auto max-w-3xl">
+			<p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-violet-400 mb-3">About us</p>
+			<h1 class="text-[30px] sm:text-4xl font-bold tracking-tight text-zinc-50 leading-[1.1]">
+				Helping job seekers get past the bots
+			</h1>
+			<p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+				{SITE.name} is a free ATS friendly resume checker built for one purpose: to make sure great candidates are not filtered out by software before a human ever reads their resume.
+			</p>
+
+			<div class="mt-10 space-y-5 text-[14px] sm:text-[15px] leading-relaxed text-zinc-400">
+				<h2 class="text-[20px] sm:text-2xl font-semibold text-zinc-100">Our mission</h2>
+				<p>
+					Most companies use an Applicant Tracking System (ATS) to collect, parse, and rank applications. Resumes that are not formatted correctly — or that miss key terms from the job description — get buried, no matter how qualified the person is. We built {SITE.name} so anyone can see exactly how an ATS reads their resume and fix the gaps in minutes, for free.
+				</p>
+
+				<h2 class="text-[20px] sm:text-2xl font-semibold text-zinc-100 pt-2">What we do</h2>
+				<p>
+					{SITE.name} scans your resume the way real applicant tracking software does. You get an instant ATS score, a keyword match against any job description, formatting and parse-rate checks, and a prioritized list of fixes. For those who want more, our AI tools rewrite bullet points and generate tailored cover letters that stay ATS friendly.
+				</p>
+				<ul class="space-y-2.5">
+					<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span><span>Free, instant ATS score checker — no login required to scan.</span></li>
+					<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span><span>Keyword matching against the exact job you are applying for.</span></li>
+					<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span><span>Company-specific ATS guidance and AI-powered optimization.</span></li>
+					<li class="flex items-start gap-2.5"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"></span><span>Clear explanations so you learn what makes a resume ATS friendly.</span></li>
+				</ul>
+
+				<h2 class="text-[20px] sm:text-2xl font-semibold text-zinc-100 pt-2">Why trust us</h2>
+				<p>
+					Our scoring is calibrated against real ATS parser output and recruiter heuristics, and every metric is explained in plain language. We respect your privacy: your resume is only stored if you choose to save versions. Read more in our <a href="/privacy-policy" class="text-violet-300 hover:text-violet-200 underline underline-offset-2">Privacy Policy</a>.
+				</p>
+
+				<div class="pt-4">
+					<a href="/dashboard" class="inline-flex items-center justify-center gap-1.5 h-11 px-5 text-[15px] font-semibold rounded-lg bg-white text-zinc-900 hover:bg-zinc-100 shadow-[0_0_0_1px_rgba(255,255,255,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all">
+						Check my resume free
+						<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8m0 0L7 3m4 4L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+	</Container>
+</BaseLayout>

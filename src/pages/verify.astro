@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Card from '../components/ui/Card.astro';
+import VerifyOtp from '../components/app/VerifyOtp';
+---
+
+<BaseLayout title="Verify your email" description="Enter your verification code." noindex={true}>
+	<Container class="py-16 sm:py-24">
+		<div class="mx-auto max-w-md">
+			<Card class="p-7">
+				<div class="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/12 ring-1 ring-violet-500/20 mb-4">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#C4B5FD" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="#C4B5FD" stroke-width="2"/></svg>
+				</div>
+				<h1 class="text-xl font-semibold tracking-tight">Verify your email</h1>
+				<p class="mt-2 text-sm text-zinc-400">One quick step to secure your account.</p>
+				<VerifyOtp client:load />
+			</Card>
+		</div>
+	</Container>
+</BaseLayout>

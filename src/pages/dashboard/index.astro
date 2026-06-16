@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import AtsAnalyzer from '../../components/app/AtsAnalyzer';
+import DashboardTabs from '../../components/app/DashboardTabs.astro';
+---
+
+<BaseLayout title="Dashboard — ATS Analysis" description="Upload your resume and paste a job description to get a real ATS score, keyword match, and an actionable plan.">
+	<Container class="py-10 sm:py-14">
+		<div class="flex flex-col gap-2">
+			<div class="inline-flex w-fit items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/8 px-3 py-1 text-[11px] font-medium text-violet-300">
+				<span class="h-1.5 w-1.5 rounded-full bg-violet-400" />
+				Live engine · runs in milliseconds
+			</div>
+			<h1 class="mt-1 text-2xl sm:text-3xl font-bold tracking-tight">ATS Resume Analyzer</h1>
+			<p class="text-sm text-zinc-400 max-w-2xl">
+				Upload your resume and (optionally) paste a job description. You'll get a real ATS score, keyword coverage, structure checks, and a prioritized action plan — instantly.
+			</p>
+		</div>
+
+		<div class="mt-6">
+			<DashboardTabs />
+		</div>
+
+		<div class="mt-6">
+			<AtsAnalyzer client:load />
+		</div>
+	</Container>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+---
+
+<BaseLayout title="ATS Checker" description="Check ATS compatibility, parse rate, sections, and formatting risks.">
+	<Container class="py-16 md:py-24">
+		<h1 class="text-3xl font-semibold tracking-tight">ATS Checker</h1>
+		<p class="mt-3 max-w-3xl text-base leading-relaxed text-zinc-300">
+			Measure how well an ATS can parse your resume, plus formatting issues that reduce readability. Get a breakdown and a prioritized fix list.
+		</p>
+		<div class="mt-8 flex gap-3">
+			<Button href="/dashboard">Start a scan</Button>
+			<Button href="/dashboard#job" variant="secondary">Add a job description</Button>
+		</div>
+
+		<div class="mt-12 grid gap-4 md:grid-cols-3">
+			<Card>
+				<p class="text-sm font-semibold">Parse rate</p>
+				<p class="mt-2 text-sm text-zinc-300">Can an ATS reliably read your headings, bullets, and dates?</p>
+			</Card>
+			<Card>
+				<p class="text-sm font-semibold">Formatting score</p>
+				<p class="mt-2 text-sm text-zinc-300">PDF/DOCX risks, inconsistent spacing, long bullets, and section structure.</p>
+			</Card>
+			<Card>
+				<p class="text-sm font-semibold">Readability</p>
+				<p class="mt-2 text-sm text-zinc-300">Clarity improvements that help recruiters scan faster.</p>
+			</Card>
+		</div>
+	</Container>
+</BaseLayout>

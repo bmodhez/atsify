@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Card from '../../components/ui/Card.astro';
+---
+
+<BaseLayout title="Resume Versions" description="Previous resume versions and history.">
+	<Container class="py-10 sm:py-14">
+		<h1 class="text-2xl font-semibold tracking-tight">Resume Versioning</h1>
+		<p class="mt-2 text-sm text-zinc-400">Store and browse previous resume versions created by optimizations.</p>
+		<div class="mt-8">
+			<Card class="p-6">
+				<p class="text-sm text-zinc-300">No versions yet (backend integration pending).</p>
+			</Card>
+		</div>
+	</Container>
+</BaseLayout>

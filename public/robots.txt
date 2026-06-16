@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+
+# Keep private / non-indexable areas out of crawls
+Disallow: /dashboard
+Disallow: /api/
+Disallow: /auth/
+Disallow: /login
+Disallow: /signup
+Disallow: /verify
+Disallow: /reset-password
+
+Sitemap: https://atsify.ai/sitemap.xml

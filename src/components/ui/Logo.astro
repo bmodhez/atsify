@@ -1,0 +1,42 @@
+---
+export interface Props {
+	class?: string;
+	size?: number;
+}
+
+const { class: className = '', size = 20 } = Astro.props;
+---
+
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	width={size}
+	height={size}
+	viewBox="0 0 32 32"
+	fill="none"
+	class={className}
+	aria-hidden="true"
+>
+	<defs>
+		<linearGradient id="atsifyMark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#C4B5FD" />
+			<stop offset="50%" stop-color="#8B5CF6" />
+			<stop offset="100%" stop-color="#6D28D9" />
+		</linearGradient>
+		<linearGradient id="atsifyMarkAccent" x1="32" y1="0" x2="0" y2="32" gradientUnits="userSpaceOnUse">
+			<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+			<stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2" />
+		</linearGradient>
+	</defs>
+	<!-- Outer rounded square -->
+	<rect x="2" y="2" width="28" height="28" rx="8" fill="url(#atsifyMark)" />
+	<!-- Inner highlight -->
+	<rect x="2" y="2" width="28" height="14" rx="8" fill="url(#atsifyMarkAccent)" opacity="0.18" />
+	<!-- The "A" mark — abstracted upward chevron -->
+	<path
+		d="M11 22L16 11L21 22M13.2 18H18.8"
+		stroke="white"
+		stroke-width="2.4"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	/>
+</svg>

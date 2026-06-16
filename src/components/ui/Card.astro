@@ -1,0 +1,16 @@
+---
+export interface Props {
+	class?: string;
+	glow?: boolean;
+}
+
+const { class: className = '', glow = false } = Astro.props;
+---
+
+<div class={`relative rounded-2xl border border-white/10 bg-white/4 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/16 hover:bg-white/6 ${glow ? 'shadow-lg shadow-indigo-500/10' : ''} ${className}`.trim()}>
+	<!-- Subtle inner gradient -->
+	<div class="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-white/4 via-transparent to-transparent" />
+	<div class="relative">
+		<slot />
+	</div>
+</div>

@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+
+// Astro passes the thrown error to 500.astro during SSR.
+const { error } = Astro.props as { error?: unknown };
+const isDev = import.meta.env.DEV;
+const detail = isDev && error instanceof Error ? error.message : null;
+---
+
+<BaseLayout
+	title="500 — Something Went Wrong"
+	description="An unexpected error occurred. Please try again in a moment."
+	noindex={true}
+>
+	<Container class="py-24 sm:py-32">
+		<div class="mx-auto max-w-xl text-center">
+			<p class="text-[clamp(72px,18vw,140px)] font-bold leading-none tracking-tight text-gradient-accent">500</p>
+			<h1 class="mt-2 text-[24px] sm:text-3xl font-bold tracking-tight text-zinc-50">Something went wrong</h1>
+			<p class="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+				We hit an unexpected error on our end. It's not you — try again in a moment, and if it keeps happening, let us know.
+			</p>
+
+			{detail && (
+				<pre class="mt-6 overflow-auto rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-left text-[12px] leading-relaxed text-rose-200">{detail}</pre>
+			)}
+
+			<div class="mt-8 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+				<a
+					href="/"
+					class="inline-flex items-center justify-center gap-1.5 h-11 px-5 text-[14px] sm:text-[15px] font-semibold rounded-lg bg-white text-zinc-900 hover:bg-zinc-100 shadow-[0_0_0_1px_rgba(255,255,255,0.1),inset_0_1px_0_rgba(255,255,255,0.5)] transition-all"
+				>
+					Back to home
+				</a>
+				<button
+					type="button"
+					id="retry-btn"
+					class="inline-flex items-center justify-center h-11 px-5 text-[14px] sm:text-[15px] font-medium rounded-lg bg-white/5 text-zinc-200 ring-1 ring-inset ring-white/10 hover:bg-white/8 hover:ring-white/20 transition-all"
+				>
+					Try again
+				</button>
+				<a
+					href="/contact"
+					class="inline-flex items-center justify-center h-11 px-5 text-[14px] sm:text-[15px] font-medium rounded-lg bg-white/5 text-zinc-200 ring-1 ring-inset ring-white/10 hover:bg-white/8 hover:ring-white/20 transition-all"
+				>
+					Contact support
+				</a>
+			</div>
+		</div>
+	</Container>
+</BaseLayout>
+
+<script is:inline>
+	document.getElementById('retry-btn')?.addEventListener('click', () => window.location.reload());
+</script>

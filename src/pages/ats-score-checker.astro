@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="ATS Score Checker" description="Understand your ATS score with a transparent breakdown.">
+	<Container class="py-16 sm:py-24">
+		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">ATS Score Checker</h1>
+		<p class="mt-4 max-w-2xl text-base text-zinc-300">
+			Don’t stop at a number. See what drives your score and what to change to improve it.
+		</p>
+		<div class="mt-8">
+			<Button href="/dashboard/results" size="lg">See a sample report</Button>
+		</div>
+	</Container>
+</BaseLayout>

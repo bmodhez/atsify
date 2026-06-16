@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Resume Checker" description="Score your resume and get an actionable optimization plan.">
+	<Container class="py-16 sm:py-24">
+		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Resume Checker</h1>
+		<p class="mt-4 max-w-2xl text-base text-zinc-300">
+			Get an ATS score with a detailed explanation, missing keyword detection, and targeted improvements.
+		</p>
+		<div class="mt-8">
+			<Button href="/dashboard" size="lg">Check my resume</Button>
+		</div>
+	</Container>
+</BaseLayout>

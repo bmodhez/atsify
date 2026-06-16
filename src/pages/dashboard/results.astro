@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../../components/ui/Container.astro';
+import Card from '../../components/ui/Card.astro';
+import Button from '../../components/ui/Button.astro';
+
+const breakdown = [
+	{ label: 'ATS Score', value: 92, tone: 'text-emerald-300' },
+	{ label: 'Keyword Match', value: 90 },
+	{ label: 'Skills Match', value: 84 },
+	{ label: 'Experience Match', value: 78 },
+	{ label: 'Readability', value: 88 },
+	{ label: 'Formatting', value: 80 },
+];
+
+const foundKeywords = ['React', 'TypeScript', 'REST APIs', 'SQL'];
+const missingKeywords = ['System design', 'CI/CD', 'Performance optimization', 'Observability'];
+---
+
+<BaseLayout title="ATS Analysis" description="Detailed ATS score breakdown and actionable optimization plan.">
+	<Container class="py-10 sm:py-14">
+		<div class="flex flex-col gap-2">
+			<h1 class="text-2xl font-semibold tracking-tight">ATS Analysis</h1>
+			<p class="text-sm text-zinc-400">A sample results structure (backend will populate real data).</p>
+		</div>
+
+		<div class="mt-8 grid gap-6 lg:grid-cols-[1fr_0.9fr]">
+			<div class="grid gap-6">
+				<Card class="p-6">
+					<p class="text-sm font-semibold tracking-tight">Score breakdown</p>
+					<div class="mt-5 grid gap-3">
+						{breakdown.map((b) => (
+							<div class="grid grid-cols-[1fr_120px] items-center gap-3">
+								<p class="text-sm text-zinc-300">{b.label}</p>
+								<p class={`text-right text-sm font-semibold tracking-tight ${b.tone ?? 'text-zinc-100'}`}>{b.value}%</p>
+							</div>
+						))}
+					</div>
+					<div class="mt-6 rounded-xl border border-white/10 bg-zinc-950/30 p-4">
+						<p class="text-sm font-semibold tracking-tight">What this means</p>
+						<p class="mt-2 text-sm text-zinc-400">
+							This score is explained by parsability + keyword coverage + section quality. The goal is to turn it into a concrete task list you can execute.
+						</p>
+					</div>
+				</Card>
+
+				<Card class="p-6">
+					<p class="text-sm font-semibold tracking-tight">Missing keywords</p>
+					<div class="mt-5 grid gap-4">
+						<div>
+							<p class="text-xs font-medium text-zinc-400">Found</p>
+							<div class="mt-2 flex flex-wrap gap-2">
+								{foundKeywords.map((k) => (
+									<span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs text-emerald-200 ring-1 ring-emerald-500/20">
+										{k}
+									</span>
+								))}
+							</div>
+						</div>
+						<div>
+							<p class="text-xs font-medium text-zinc-400">Missing</p>
+							<div class="mt-2 flex flex-wrap gap-2">
+								{missingKeywords.map((k) => (
+									<span class="rounded-full bg-rose-500/10 px-3 py-1 text-xs text-rose-200 ring-1 ring-rose-500/20">
+										{k}
+									</span>
+								))}
+							</div>
+							<p class="mt-3 text-sm text-zinc-400">Suggested: incorporate missing items naturally in summary + recent experience bullets.</p>
+						</div>
+					</div>
+				</Card>
+			</div>
+
+			<div class="grid gap-4">
+				<Card class="p-6">
+					<p class="text-sm font-semibold tracking-tight">Optimize resume</p>
+					<p class="mt-2 text-sm text-zinc-400">Generate a rewritten summary, experience bullets, skills, and ATS-friendly formatting.</p>
+					<div class="mt-5 grid gap-2">
+						<Button href="/dashboard/optimize" size="lg">Optimize Resume</Button>
+						<Button href="/dashboard/compare" variant="secondary" size="lg">Compare versions</Button>
+					</div>
+				</Card>
+				<Card class="p-6">
+					<p class="text-sm font-semibold tracking-tight">Cover letter</p>
+					<p class="mt-2 text-sm text-zinc-400">Generate a job-specific cover letter using your resume + JD.</p>
+					<div class="mt-5">
+						<Button href="/dashboard/cover-letter" variant="secondary" size="lg">Generate cover letter</Button>
+					</div>
+				</Card>
+				<Card class="p-6">
+					<p class="text-sm font-semibold tracking-tight">AI insights</p>
+					<p class="mt-2 text-sm text-zinc-400">Strengths, weaknesses, missing experience, and recommended certifications.</p>
+					<div class="mt-5">
+						<Button href="/dashboard/insights" variant="ghost" size="lg">View insights</Button>
+					</div>
+				</Card>
+			</div>
+		</div>
+	</Container>
+</BaseLayout>

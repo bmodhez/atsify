@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import SEO from '../components/seo/SEO.astro';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+
+export interface Props {
+	title?: string;
+	description?: string;
+	canonical?: string;
+	keywords?: string[] | string;
+	ogImage?: string;
+	ogType?: string;
+	noindex?: boolean;
+	containerClass?: string;
+}
+
+const { title, description, canonical, keywords, ogImage, ogType, noindex, containerClass = '' } = Astro.props;
+---
+
+<html lang="en" class="h-full">
+	<head>
+		<!-- No-flash theme: apply saved/system theme BEFORE first paint -->
+		<script is:inline>
+			(() => {
+				try {
+					const stored = localStorage.getItem('theme') || 'system';
+					const sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+					const resolved = stored === 'system' ? sys : stored;
+					document.documentElement.dataset.theme = resolved;
+				} catch (e) {
+					document.documentElement.dataset.theme = 'dark';
+				}
+			})();
+		</script>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/brand/favicon.ico" />
+		<link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16x16.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32x32.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
+		<!-- Inter Variable from Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		<SEO title={title} description={description} canonical={canonical} keywords={keywords} ogImage={ogImage} ogType={ogType} noindex={noindex} />
+		<slot name="head" />
+
+		<!-- Google tag (gtag.js) -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-C9ZVMWRQTB"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-C9ZVMWRQTB');
+		</script>
+	</head>
+	<body class="min-h-full bg-[#09090B] text-zinc-100 antialiased selection:bg-violet-500/30">
+		<!-- Ambient background — single accent, restrained -->
+		<div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+			<!-- Top hero glow — violet -->
+			<div class="absolute left-1/2 top-[-12rem] h-[40rem] w-[80rem] -translate-x-1/2 rounded-full bg-violet-600/12 blur-[120px] animate-pulse-soft" />
+			<!-- Mid accent — softer -->
+			<div class="absolute right-[-12rem] top-[28rem] h-[32rem] w-[32rem] rounded-full bg-violet-700/8 blur-[100px]" />
+			<!-- Bottom subtle -->
+			<div class="absolute left-[-10rem] bottom-[20rem] h-[30rem] w-[30rem] rounded-full bg-violet-800/6 blur-[100px]" />
+
+			<!-- Refined dot grid -->
+			<div
+				class="absolute inset-0 opacity-[0.15]"
+				style="background-image: radial-gradient(circle at 1px 1px, var(--grid-dot, rgba(255,255,255,0.12)) 1px, transparent 0); background-size: 32px 32px; mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 40%, transparent 100%);"
+			/>
+
+			<!-- Top edge gradient fade for header blend -->
+			<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent" />
+		</div>
+
+		<Header />
+		<main class={`relative animate-rf-fade-up ${containerClass}`.trim()}>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>
